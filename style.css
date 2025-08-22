@@ -1,0 +1,199 @@
+/* General body style for all pages */
+body {
+    font-family: Arial, sans-serif;
+    background: url('/static/images/bkgd.jpeg') no-repeat center center fixed;
+    background-size: cover;
+    margin: 0;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start; /* Align to top so navbar is visible */
+    min-height: 100vh;
+    padding-top: 80px; /* Space for navbar */
+}
+
+/* Container for forms, homepage content, notes */
+.container {
+    text-align: left;
+    background-color: rgba(255, 255, 255, 0.9);
+    padding: 30px 40px;
+    border-radius: 10px;
+    max-width: 900px; /* wider container */
+    width: 100%;
+}
+
+/* Notes grid: stack items vertically */
+.notes-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+/* Card styling - rectangular shape */
+.card {
+    background-color: #fff;
+    padding: 20px 25px;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    width: 100%;
+    max-width: 850px;
+}
+
+/* Optional: make header of card bold and bigger */
+.card h3 {
+    margin-top: 0;
+    font-size: 18px;
+    font-weight: bold;
+}
+
+/* Buy button */
+.btn {
+    display: inline-block;
+    background-color: #007bff;
+    color: #fff;
+    padding: 8px 12px;
+    text-decoration: none;
+    border-radius: 5px;
+    margin-top: 10px;
+}
+
+.btn:hover {
+    background-color: #0056b3;
+}
+
+/* Headings */
+h1, h2 {
+    margin-bottom: 20px;
+}
+
+/* Labels */
+label {
+    display: block;
+    text-align: left;
+    margin-bottom: 5px;
+    font-weight: bold;
+}
+
+/* Inputs and textareas */
+input[type="text"],
+input[type="number"],
+input[type="password"],
+input[type="file"],
+textarea {
+    width: 100%;
+    padding: 8px;
+    margin-bottom: 15px;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+    box-sizing: border-box;
+}
+
+/* Buttons */
+button {
+    background-color: #007bff;
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    background-color: #0056b3;
+}
+
+/* Links */
+a {
+    display: inline-block;
+    margin-top: 15px;
+    color: #007bff;
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+/* Flash messages */
+.flash-messages {
+    list-style: none;
+    padding: 0;
+    margin-bottom: 15px;
+    color: red;
+    text-align: left;
+}
+
+/* Upload form adjustments */
+textarea {
+    resize: vertical;
+}
+
+/* Responsive design */
+@media (max-width: 500px) {
+    .container {
+        width: 90%;
+        padding: 20px;
+    }
+
+    .notes-grid {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .card {
+        width: 90%;
+    }
+}
+
+/* Navbar container */
+.navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #1e3a8a; /* deep blue */
+    padding: 15px 50px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    z-index: 1000;
+}
+
+/* Logo styling */
+.navbar .logo h1 {
+    color: #fff;
+    font-size: 26px;
+    margin: 0;
+    font-weight: bold;
+}
+
+/* Navbar links */
+.navbar nav {
+    display: flex;
+    gap: 20px;
+    align-items: center;
+}
+
+/* Links styling */
+.navbar nav a {
+    color: #fff;
+    text-decoration: none;
+    font-weight: 500;
+    padding: 6px 10px;
+    border-radius: 5px;
+    transition: background 0.3s, color 0.3s;
+}
+
+/* Hover effect */
+.navbar nav a:hover {
+    background-color: #fff;
+    color: #1e3a8a;
+}
+
+/* Welcome text */
+.navbar .welcome {
+    color: #fff;
+    margin-right: 15px;
+    font-weight: 500;
+}

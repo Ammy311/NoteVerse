@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>📚 Notes Marketplace</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <!-- Top Navbar -->
+    <header>
+        <div class="navbar">
+            <div class="logo">
+                <h1>Notes Marketplace</h1>
+            </div>
+            <nav>
+                {% if session.get("user_id") %}
+                    <span class="welcome">Welcome, {{ session["username"] }}!</span>
+                    <a href="{{ url_for('upload') }}">Upload</a>
+                    <a href="{{ url_for('purchases') }}">My Purchases</a>
+                    <a href="{{ url_for('logout') }}">Logout</a>
+                {% else %}
+                    <a href="{{ url_for('login') }}">Login</a>
+                    <a href="{{ url_for('register') }}">Register</a>
+                {% endif %}
+            </nav>
+        </div>
+    </header>
+
+    <div class="overlay"></div> <!-- Semi-transparent overlay -->
+
+    <!-- Main Content -->
+    <div class="container centre-align">
+        <h2>Available Notes</h2>
+        <div class="notes-grid">
+            {% for note in notes %}
+                <div class="card">
+                    <h3>{{ note[1] }} ({{ note[2] }})</h3>
+                    <p>{{ note[3] }}</p>
+                    <p><b>Price:</b> ₹{{ note[4] }}</p>
+                    <p><b>Seller:</b> {{ note[5] }}</p>
+                    {% if session.get("user_id") %}
+                        <a class="btn" href="{{ url_for('buy', note_id=note[0]) }}">Buy</a>
+                    {% else %}
+                        <p><i>Login to buy</i></p>
+                    {% endif %}
+                </div>
+            {% else %}
+                <p>No notes available yet.</p>
+            {% endfor %}
+        </div>
+    </div>
+</body>
+</html>

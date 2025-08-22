@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>My Purchases - NoteVerse</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<div class="container">
+  <header>
+    <div class="navbar">
+        <div class="logo">
+            <h1>NoteVerse</h1>
+        </div>
+        <nav>
+            {% if session.get("user_id") %}
+                <span class="welcome">Welcome, {{ session["username"] }}!</span>
+                <a href="{{ url_for('upload') }}">Upload</a>
+                <a href="{{ url_for('purchases') }}">My Purchases</a>
+                <a href="{{ url_for('logout') }}">Logout</a>
+            {% else %}
+                <a href="{{ url_for('login') }}">Login</a>
+                <a href="{{ url_for('register') }}">Register</a>
+            {% endif %}
+        </nav>
+    </div>
+  </header>
+
+  <main>
+    <h2>My Purchases</h2>
+    {% for note in notes %}
+      <div class="card">
+        <h3>{{ note[1] }} ({{ note[2] }})</h3>
+        <a class="btn" href="{{ url_for('download', filename=note[3]) }}">Download</a>
+      </div>
+    {% else %}
+      <p>You haven't bought any notes yet.</p>
+    {% endfor %}
+  </main>
+</div>
+</body>
+</html>
